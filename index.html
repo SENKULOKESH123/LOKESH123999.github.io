@@ -468,26 +468,26 @@
   </div>
 
   <!-- Floating AI Assistant Button -->
-  <button id="ai-toggle-btn" type="button" aria-label="Open AI Portfolio Assistant" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl font-mono text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_22px_rgba(16,185,129,0.45)] transition-all">
+  <button id="ai-toggle-btn" type="button" aria-label="Open AI Portfolio Assistant" aria-controls="ai-panel" aria-expanded="false" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl font-mono text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_22px_rgba(16,185,129,0.45)] transition-all">
     <i data-lucide="bot" class="w-4 h-4"></i>
     <span>ASK_AI</span>
   </button>
 
   <!-- AI Assistant Chat Panel -->
-  <div id="ai-panel" class="hidden fixed bottom-20 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-96 cyber-card rounded-2xl overflow-hidden flex flex-col max-h-[75vh] shadow-2xl border border-emerald-500/40">
+  <div id="ai-panel" role="region" aria-labelledby="ai-title" class="hidden fixed bottom-20 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-96 cyber-card rounded-2xl overflow-hidden flex flex-col max-h-[75vh] shadow-2xl border border-emerald-500/40">
     <div class="px-4 py-3 bg-slate-900/95 border-b border-emerald-500/25 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-mono text-xs font-bold text-emerald-400">SENKU_AI // PORTFOLIO_BOT</span>
+        <span id="ai-title" class="font-mono text-xs font-bold text-emerald-400">SENKU_AI // PORTFOLIO_BOT</span>
       </div>
       <button id="ai-close-btn" type="button" aria-label="Close AI Assistant" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
 
-    <div id="ai-messages" class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm max-h-80">
+    <div id="ai-messages" role="log" aria-live="polite" aria-relevant="additions" class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm max-h-80">
       <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/20 text-slate-200 leading-relaxed">
-        Hi! I'm Senku Lokesh's portfolio assistant. Ask me about his <span class="text-emerald-400 font-semibold">projects</span>, <span class="text-cyan-400 font-semibold">tech stack</span>, <span class="text-purple-400 font-semibold">Jan 2027 internship availability</span>, or <span class="text-amber-400 font-semibold">contact links</span>.
+        Hi! I'm Senku Lokesh's portfolio assistant. Ask me about his <span class="text-emerald-400 font-semibold">projects</span>, <span class="text-cyan-400 font-semibold">experience and skills</span>, <span class="text-purple-400 font-semibold">Jan 2027 internship availability</span>, or <span class="text-amber-400 font-semibold">contact links</span>. I answer from this portfolio; your messages stay in this page and aren't sent to an AI service.
       </div>
     </div>
 
@@ -495,11 +495,12 @@
       <button type="button" data-ai-q="Tell me about CampusCare" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-emerald-300 hover:border-emerald-400">CampusCare</button>
       <button type="button" data-ai-q="What is his tech stack?" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-cyan-300 hover:border-cyan-400">Tech Stack</button>
       <button type="button" data-ai-q="Is he open for internships?" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-purple-300 hover:border-purple-400">Internship</button>
+      <button type="button" data-ai-q="What experience and awards does he have?" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-rose-300 hover:border-rose-400">Experience</button>
       <button type="button" data-ai-q="Share contact and Canva link" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-amber-300 hover:border-amber-400">Contact &amp; Canva</button>
     </div>
 
     <form id="ai-form" class="p-3 bg-slate-950 border-t border-emerald-500/20 flex items-center gap-2">
-      <input id="ai-input" type="text" autocomplete="off" placeholder="Ask about Senku..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      <input id="ai-input" type="text" aria-label="Ask the portfolio assistant" autocomplete="off" placeholder="Ask about Senku..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
       <button type="submit" aria-label="Send message" class="p-2 rounded-xl bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors">
         <i data-lucide="send" class="w-4 h-4"></i>
       </button>
@@ -588,35 +589,52 @@
     }
 
     function getAiReply(query) {
-      const q = query.toLowerCase();
-      if (q.includes('campuscare') || q.includes('voice') || q.includes('hackathon') || q.includes('scaler') || q.includes('wispr')) {
-        return 'CampusCare is Senku\'s Round 2 build for the India Runs on Voice hackathon (Scaler × Wispr Flow). It is a voice-first React (Tailwind CSS) + FastAPI web app on Docker Compose helping hostel students find affordable clinics in Hinglish, English, Telugu, and Odia with noisy-environment fallbacks.';
+      const q = query.toLowerCase().replace(/[’']/g, '');
+      const mentions = (...terms) => terms.some(term => q.includes(term));
+
+      if (mentions('privacy', 'api call', 'sent to', 'generative ai', 'large language model', 'llm', 'how do you work', 'are you an ai', 'real ai', 'really ai', 'ai model')) {
+        return 'I am a lightweight portfolio Q&A assistant, not a generative language model. I match your question to curated information in this page; messages are not sent to a server or third-party AI service.';
       }
-      if (q.includes('infosys') || q.includes('springboard') || q.includes('research') || q.includes('patent') || q.includes('trl')) {
-        return 'During his Infosys Springboard Virtual Internship (Team 2), Senku built an 11–12 module AI Research Funding & Innovation Intelligence Platform using React 18, Python FastAPI, PostgreSQL, and JWT/RBAC for research insights, funding discovery, patent clustering, and TRL scoring.';
+      if (mentions('what can you do', 'what topics', 'help')) {
+        return 'Ask about Senku\'s four projects, internship experience and awards, education, technical skills, January 2027 availability, or contact links. I use curated portfolio information and do not call an external AI service.';
       }
-      if (q.includes('blood') || q.includes('chhattisgarh') || q.includes('twilio') || q.includes('startup')) {
-        return 'His Blood Donation & Emergency Matching Platform placed Top 14 in Startup Chhattisgarh. It pairs REST APIs and database matching with automated Twilio SMS emergency alerts.';
+      if (mentions('campuscare', 'voice-first', 'voice ai', 'scaler', 'wispr', 'clinic', 'healthcare')) {
+        return 'CampusCare is Senku\'s Round 2 build for the India Runs on Voice hackathon (Scaler × Wispr Flow). It is a voice-first React + Tailwind and FastAPI app, run with Docker Compose, that helps college hostel students find affordable clinics in Hinglish, English, Telugu, or Odia. It also includes noisy-environment fallbacks and emergency keyword routing.';
       }
-      if (q.includes('rag') || q.includes('resume') || q.includes('career') || q.includes('streamlit') || q.includes('nlp')) {
-        return 'His AI Career Assistant & Resume JD Matcher is an open-source Python + Streamlit tool using NLP, vector embeddings, and RAG workflows to score resume-to-JD alignment.';
+      if (mentions('infosys', 'springboard', 'research platform', 'funding', 'patent', 'trl')) {
+        return 'During the Infosys Springboard Virtual Internship (Team 2), Senku built an AI Research Funding & Innovation Intelligence Platform. Its 11–12 modules use React 18, FastAPI, PostgreSQL, and JWT/RBAC for research insights, funding discovery, patent clustering, and Technology Readiness Level (TRL) scoring.';
       }
-      if (q.includes('stack') || q.includes('skill') || q.includes('python') || q.includes('fastapi') || q.includes('react') || q.includes('database') || q.includes('tech')) {
-        return 'Core stack: Python, FastAPI, React.js, PostgreSQL, MySQL, SQLite, JavaScript, Tailwind CSS, Bootstrap 5, Streamlit, REST APIs, JWT/RBAC, Git/GitHub, Docker Compose, and AWS.';
+      if (mentions('blood', 'chhattisgarh', 'twilio', 'donation', 'donor')) {
+        return 'The Blood Donation & Emergency Matching Platform connects donors and recipients with REST APIs and database matching, then sends emergency alerts through Twilio SMS. It was recognized in the Top 14 at Startup Chhattisgarh.';
       }
-      if (q.includes('intern') || q.includes('hire') || q.includes('job') || q.includes('available') || q.includes('2027') || q.includes('role')) {
-        return 'Senku is actively seeking a 6-month Software Engineering Internship starting January 2027. Reach out at lokeshsenku@gmail.com or +91 6303645747!';
+      if (mentions('rag', 'resume', 'career', 'streamlit', 'nlp', 'job description', 'jd matcher')) {
+        return 'The AI Career Assistant & JD Matcher is a Python and Streamlit tool that uses NLP, vector embeddings, and retrieval-augmented generation (RAG) to compare a resume with a job description and highlight alignment and skill gaps.';
       }
-      if (q.includes('edu') || q.includes('college') || q.includes('university') || q.includes('icfai') || q.includes('degree') || q.includes('btech') || q.includes('b.tech')) {
-        return 'He is a 7th-semester B.Tech Computer Science & Engineering student at The ICFAI University, Raipur (Class of 2027).';
+      if (mentions('experience', 'internship experience', 'work history')) {
+        return 'Senku completed an Infosys Springboard Virtual Internship with Team 2, where he built the AI Research Funding & Innovation Intelligence Platform. He also advanced to Round 2 of the India Runs on Voice hackathon and placed Top 14 at Startup Chhattisgarh.';
       }
-      if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('github') || q.includes('canva') || q.includes('link')) {
-        return 'Email: lokeshsenku@gmail.com | Phone: +91 6303645747 | GitHub: github.com/LOKESH123999 & github.com/SENKULOKESH123 | Canva Deck: https://www.canva.com/d/VgnIOa-FfMDCtFj';
+      if (mentions('award', 'achievement', 'recognition', 'finalist', 'hackathon')) {
+        return 'Highlights include advancing to Round 2 (The Build) in Scaler × Wispr Flow’s India Runs on Voice hackathon and placing Top 14 in Startup Chhattisgarh for the Blood Donation & Emergency Matching Platform.';
       }
-      if (q.includes('project')) {
-        return 'Senku has 4 flagship builds: 1) CampusCare (Voice AI), 2) AI Research & Innovation Platform (Infosys Springboard), 3) Blood Donation & Emergency Matching (Top 14 Startup CG), and 4) AI Career Assistant & JD Matcher (RAG). Ask about any of them!';
+      if (mentions('stack', 'skill', 'strength', 'expertise', 'python', 'fastapi', 'react', 'database', 'tech')) {
+        return 'Core stack: Python, FastAPI, React, PostgreSQL, MySQL, SQLite, JavaScript, Tailwind CSS, Bootstrap 5, Streamlit, REST APIs, JWT/RBAC, Git/GitHub, Docker Compose, and AWS. Project-specific tools also include Twilio SMS, NLP, vector embeddings, and RAG.';
       }
-      return 'I can answer questions about Senku\'s projects (CampusCare, Infosys Springboard AI, Blood Donation Matching, Career RAG), his Python/FastAPI/React stack, B.Tech CSE education, Jan 2027 internship availability, or his contact & Canva links.';
+      if (mentions('intern', 'hire', 'job', 'available', '2027', 'role', 'opportunity')) {
+        return 'Senku is seeking a 6-month Software Engineering Internship starting January 2027. For opportunities, email lokeshsenku@gmail.com.';
+      }
+      if (mentions('education', 'college', 'university', 'icfai', 'degree', 'btech', 'b.tech', 'study', 'student')) {
+        return 'Senku is a 7th-semester B.Tech Computer Science & Engineering student at The ICFAI University, Raipur, graduating in 2027.';
+      }
+      if (mentions('contact', 'email', 'phone', 'github', 'canva', 'link', 'reach')) {
+        return 'Email: lokeshsenku@gmail.com | GitHub: github.com/LOKESH123999 and github.com/SENKULOKESH123 | Canva deck: https://www.canva.com/d/VgnIOa-FfMDCtFj';
+      }
+      if (mentions('project', 'projects', 'built', 'portfolio')) {
+        return 'Senku\'s four featured projects are CampusCare (voice-first healthcare), the AI Research & Innovation Platform (Infosys Springboard), Blood Donation & Emergency Matching (Top 14 at Startup Chhattisgarh), and the AI Career Assistant & JD Matcher (RAG). Ask me about any project for details.';
+      }
+      if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q.trim())) {
+        return 'Hi! Ask me about Senku\'s projects, experience, education, skills, January 2027 internship availability, or contact links.';
+      }
+      return 'I can answer portfolio questions about CampusCare, the Infosys AI platform, blood donation matching, the career JD matcher, experience and awards, education, skills, or contact details. Try asking about one of those topics.';
     }
 
     function sendAiMessage(text) {
@@ -879,13 +897,14 @@
       kitModal.addEventListener('click', (e) => { if (e.target === kitModal) kitModal.classList.add('hidden'); });
 
       const aiPanel = document.getElementById('ai-panel');
-      document.getElementById('ai-toggle-btn').addEventListener('click', () => {
-        aiPanel.classList.toggle('hidden');
-        if (!aiPanel.classList.contains('hidden')) {
-          document.getElementById('ai-input').focus();
-        }
-      });
-      document.getElementById('ai-close-btn').addEventListener('click', () => aiPanel.classList.add('hidden'));
+      const aiToggle = document.getElementById('ai-toggle-btn');
+      const setAiPanelOpen = (isOpen) => {
+        aiPanel.classList.toggle('hidden', !isOpen);
+        aiToggle.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) document.getElementById('ai-input').focus();
+      };
+      aiToggle.addEventListener('click', () => setAiPanelOpen(aiPanel.classList.contains('hidden')));
+      document.getElementById('ai-close-btn').addEventListener('click', () => setAiPanelOpen(false));
       document.getElementById('ai-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const inp = document.getElementById('ai-input');
@@ -900,7 +919,7 @@
         if (e.key === 'Escape') {
           projectModal.classList.add('hidden');
           kitModal.classList.add('hidden');
-          aiPanel.classList.add('hidden');
+          setAiPanelOpen(false);
         }
       });
 

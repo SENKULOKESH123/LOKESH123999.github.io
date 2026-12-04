@@ -7,6 +7,7 @@ Personal developer portfolio showcasing my projects, technical skills, and exper
 ## Features
 
 - Interactive terminal shell (`whoami`, `ls projects`, `cat awards`, `sudo hire`)
+- Portfolio Q&A assistant for projects, skills, experience, education, and contact details (no API calls)
 - Filterable project cards (`All`, `AI & Voice`, `Full-Stack`) with detail modals
 - Skill chip cross-filtering and Matrix background toggle
 - Responsive dark-mode design built with HTML, Tailwind CSS, and JavaScript
