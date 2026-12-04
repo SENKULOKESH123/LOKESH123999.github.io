@@ -7,13 +7,9 @@
 > **7th-Semester B.Tech CSE Student** at The ICFAI University, Raipur · Building full-stack web apps, REST APIs, and AI/voice-first systems.  
 > **Status:** Open to 6-month Software Engineering Internships starting **January 2027**.
 
----
-
 ## Live Preview
 
 **[https://senkulokesh123.github.io/LOKESH123999.github.io/](https://senkulokesh123.github.io/LOKESH123999.github.io/)**
-
----
 
 ## Portfolio Highlights
 
@@ -22,8 +18,6 @@
 - **Skill Cross-Filtering:** Click any tech stack chip to highlight matching builds.
 - **Matrix Canvas & FX Toggle:** Lightweight `<canvas>` background animation with an `FX: ON/OFF` toggle.
 - **Social-Ready Metadata:** Preconfigured Open Graph and X/Twitter card tags for clean previews when shared.
-
----
 
 ## Featured Projects
 
@@ -34,8 +28,6 @@
 | **Blood Donation & Emergency Matching** *(Top 14 · Startup Chhattisgarh)* | Real-time donor-recipient matching engine with REST APIs and automated Twilio SMS emergency alerts. | `Python` `REST APIs` `MySQL` `Twilio` |
 | **AI Career Assistant & JD Matcher** *(Open Source)* | NLP and RAG workflow comparing resumes against job descriptions using vector embeddings. | `Python` `Streamlit` `NLP` `RAG` |
 
----
-
 ## Tech Stack
 
 - **Languages:** Python, JavaScript, HTML5, CSS3
@@ -43,11 +35,18 @@
 - **Databases & Auth:** PostgreSQL, MySQL, SQLite, REST APIs, JWT / RBAC
 - **Tools & Cloud:** Git, GitHub, Docker Compose, AWS
 
----
-
 ## Run Locally
 
 ```bash
 git clone [https://github.com/SENKULOKESH123/LOKESH123999.github.io.git](https://github.com/SENKULOKESH123/LOKESH123999.github.io.git)
 cd LOKESH123999.github.io
 python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+## Contact
+
+- **Email:** lokeshsenku@gmail.com
+- **GitHub:** https://github.com/LOKESH123999
+- **AWS Builder Center:** https://builder.aws.com/community/@lokeshsenku33
