@@ -43,63 +43,23 @@
     .cyber-grid {
       background-image:
         linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-        radial-gradient(ellipse at 12% 8%, rgba(16, 185, 129, 0.1), transparent 34rem),
-        radial-gradient(ellipse at 88% 38%, rgba(6, 182, 212, 0.07), transparent 30rem);
-      background-size: 36px 36px, 36px 36px, auto, auto;
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
 
     /* Glowing hacker card */
     .cyber-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(7, 12, 23, 0.88));
+      background: rgba(10, 15, 28, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.035), 0 18px 45px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .cyber-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(16, 185, 129, 0.48);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.05), 0 0 26px rgba(16, 185, 129, 0.1), 0 20px 42px rgba(0, 0, 0, 0.4);
-    }
-
-    .project-card {
-      position: relative;
-      overflow: hidden;
-      border-color: var(--project-accent-border);
-    }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      inset: 0 12% auto;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--project-accent), transparent);
-      pointer-events: none;
-    }
-    .project-card:hover {
-      border-color: var(--project-accent);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.05), 0 0 26px var(--project-accent-glow), 0 20px 42px rgba(0, 0, 0, 0.4);
-    }
-    .project-card[data-accent="emerald"] {
-      --project-accent: #34d399;
-      --project-accent-border: rgba(52, 211, 153, 0.28);
-      --project-accent-glow: rgba(52, 211, 153, 0.12);
-    }
-    .project-card[data-accent="cyan"] {
-      --project-accent: #22d3ee;
-      --project-accent-border: rgba(34, 211, 238, 0.28);
-      --project-accent-glow: rgba(34, 211, 238, 0.12);
-    }
-    .project-card[data-accent="purple"] {
-      --project-accent: #c084fc;
-      --project-accent-border: rgba(192, 132, 252, 0.28);
-      --project-accent-glow: rgba(192, 132, 252, 0.12);
-    }
-    .project-card[data-accent="amber"] {
-      --project-accent: #fbbf24;
-      --project-accent-border: rgba(251, 191, 36, 0.28);
-      --project-accent-glow: rgba(251, 191, 36, 0.12);
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.14), 0 12px 24px rgba(0, 0, 0, 0.5);
     }
 
     .neon-text {
@@ -128,7 +88,7 @@
   <!-- Sticky Cyber Navbar -->
   <header class="sticky top-0 z-40 border-b border-emerald-500/20 bg-slate-950/80 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="./#top" aria-label="Return to portfolio home" class="flex items-center gap-2.5 font-mono font-bold text-emerald-400 shrink-0">
+      <a href="#top" class="flex items-center gap-2.5 font-mono font-bold text-emerald-400 shrink-0">
         <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center text-xs tracking-wider shadow-[0_0_12px_rgba(16,185,129,0.3)]">
           &gt;_
         </span>
@@ -143,7 +103,7 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="fx-toggle" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors">
+        <button id="fx-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span id="fx-label">FX: ON</span>
         </button>
@@ -503,8 +463,47 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-200 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-mono text-xs font-bold shadow-lg">
+  <div id="toast" class="pointer-events-none fixed top-20 right-5 z-50 -translate-y-2 opacity-0 transition-all duration-200 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-mono text-xs font-bold shadow-lg">
     COPIED
+  </div>
+
+  <!-- Floating AI Assistant Button -->
+  <button id="ai-toggle-btn" type="button" aria-label="Open AI Portfolio Assistant" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl font-mono text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_22px_rgba(16,185,129,0.45)] transition-all">
+    <i data-lucide="bot" class="w-4 h-4"></i>
+    <span>ASK_AI</span>
+  </button>
+
+  <!-- AI Assistant Chat Panel -->
+  <div id="ai-panel" class="hidden fixed bottom-20 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-96 cyber-card rounded-2xl overflow-hidden flex flex-col max-h-[75vh] shadow-2xl border border-emerald-500/40">
+    <div class="px-4 py-3 bg-slate-900/95 border-b border-emerald-500/25 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono text-xs font-bold text-emerald-400">SENKU_AI // PORTFOLIO_BOT</span>
+      </div>
+      <button id="ai-close-btn" type="button" aria-label="Close AI Assistant" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="ai-messages" class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm max-h-80">
+      <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/20 text-slate-200 leading-relaxed">
+        Hi! I'm Senku Lokesh's portfolio assistant. Ask me about his <span class="text-emerald-400 font-semibold">projects</span>, <span class="text-cyan-400 font-semibold">tech stack</span>, <span class="text-purple-400 font-semibold">Jan 2027 internship availability</span>, or <span class="text-amber-400 font-semibold">contact links</span>.
+      </div>
+    </div>
+
+    <div class="px-3 py-2 border-t border-slate-800 bg-slate-950/80 flex flex-wrap gap-1.5">
+      <button type="button" data-ai-q="Tell me about CampusCare" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-emerald-300 hover:border-emerald-400">CampusCare</button>
+      <button type="button" data-ai-q="What is his tech stack?" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-cyan-300 hover:border-cyan-400">Tech Stack</button>
+      <button type="button" data-ai-q="Is he open for internships?" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-purple-300 hover:border-purple-400">Internship</button>
+      <button type="button" data-ai-q="Share contact and Canva link" class="ai-q-chip px-2 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-amber-300 hover:border-amber-400">Contact &amp; Canva</button>
+    </div>
+
+    <form id="ai-form" class="p-3 bg-slate-950 border-t border-emerald-500/20 flex items-center gap-2">
+      <input id="ai-input" type="text" autocomplete="off" placeholder="Ask about Senku..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      <button type="submit" aria-label="Send message" class="p-2 rounded-xl bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
   </div>
 
   <script>
@@ -576,16 +575,64 @@
 
     let activeFilter = 'all';
     let activeSkill = null;
-    let fxEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fxEnabled = true;
     let toastTimer = null;
     let matrixInterval = null;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
-      t.classList.remove('translate-y-4', 'opacity-0');
+      t.classList.remove('-translate-y-2', 'opacity-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('translate-y-4', 'opacity-0'), 2200);
+      toastTimer = setTimeout(() => t.classList.add('-translate-y-2', 'opacity-0'), 2200);
+    }
+
+    function getAiReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes('campuscare') || q.includes('voice') || q.includes('hackathon') || q.includes('scaler') || q.includes('wispr')) {
+        return 'CampusCare is Senku\'s Round 2 build for the India Runs on Voice hackathon (Scaler × Wispr Flow). It is a voice-first React (Tailwind CSS) + FastAPI web app on Docker Compose helping hostel students find affordable clinics in Hinglish, English, Telugu, and Odia with noisy-environment fallbacks.';
+      }
+      if (q.includes('infosys') || q.includes('springboard') || q.includes('research') || q.includes('patent') || q.includes('trl')) {
+        return 'During his Infosys Springboard Virtual Internship (Team 2), Senku built an 11–12 module AI Research Funding & Innovation Intelligence Platform using React 18, Python FastAPI, PostgreSQL, and JWT/RBAC for research insights, funding discovery, patent clustering, and TRL scoring.';
+      }
+      if (q.includes('blood') || q.includes('chhattisgarh') || q.includes('twilio') || q.includes('startup')) {
+        return 'His Blood Donation & Emergency Matching Platform placed Top 14 in Startup Chhattisgarh. It pairs REST APIs and database matching with automated Twilio SMS emergency alerts.';
+      }
+      if (q.includes('rag') || q.includes('resume') || q.includes('career') || q.includes('streamlit') || q.includes('nlp')) {
+        return 'His AI Career Assistant & Resume JD Matcher is an open-source Python + Streamlit tool using NLP, vector embeddings, and RAG workflows to score resume-to-JD alignment.';
+      }
+      if (q.includes('stack') || q.includes('skill') || q.includes('python') || q.includes('fastapi') || q.includes('react') || q.includes('database') || q.includes('tech')) {
+        return 'Core stack: Python, FastAPI, React.js, PostgreSQL, MySQL, SQLite, JavaScript, Tailwind CSS, Bootstrap 5, Streamlit, REST APIs, JWT/RBAC, Git/GitHub, Docker Compose, and AWS.';
+      }
+      if (q.includes('intern') || q.includes('hire') || q.includes('job') || q.includes('available') || q.includes('2027') || q.includes('role')) {
+        return 'Senku is actively seeking a 6-month Software Engineering Internship starting January 2027. Reach out at lokeshsenku@gmail.com or +91 6303645747!';
+      }
+      if (q.includes('edu') || q.includes('college') || q.includes('university') || q.includes('icfai') || q.includes('degree') || q.includes('btech') || q.includes('b.tech')) {
+        return 'He is a 7th-semester B.Tech Computer Science & Engineering student at The ICFAI University, Raipur (Class of 2027).';
+      }
+      if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('github') || q.includes('canva') || q.includes('link')) {
+        return 'Email: lokeshsenku@gmail.com | Phone: +91 6303645747 | GitHub: github.com/LOKESH123999 & github.com/SENKULOKESH123 | Canva Deck: https://www.canva.com/d/VgnIOa-FfMDCtFj';
+      }
+      if (q.includes('project')) {
+        return 'Senku has 4 flagship builds: 1) CampusCare (Voice AI), 2) AI Research & Innovation Platform (Infosys Springboard), 3) Blood Donation & Emergency Matching (Top 14 Startup CG), and 4) AI Career Assistant & JD Matcher (RAG). Ask about any of them!';
+      }
+      return 'I can answer questions about Senku\'s projects (CampusCare, Infosys Springboard AI, Blood Donation Matching, Career RAG), his Python/FastAPI/React stack, B.Tech CSE education, Jan 2027 internship availability, or his contact & Canva links.';
+    }
+
+    function sendAiMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const box = document.getElementById('ai-messages');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ml-6 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-100 text-right';
+      userBubble.textContent = clean;
+      box.appendChild(userBubble);
+
+      const botBubble = document.createElement('div');
+      botBubble.className = 'mr-4 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed';
+      botBubble.textContent = getAiReply(clean);
+      box.appendChild(botBubble);
+      box.scrollTop = box.scrollHeight;
     }
 
     function copyText(text, label) {
@@ -604,12 +651,12 @@
       document.body.appendChild(ta);
       ta.select();
       try {
-        showToast(document.execCommand('copy') ? label + ' COPIED' : 'COPY FAILED');
+        document.execCommand('copy');
+        showToast(label + ' COPIED');
       } catch (e) {
         showToast('COPY FAILED');
-      } finally {
-        document.body.removeChild(ta);
       }
+      document.body.removeChild(ta);
     }
 
     function renderProjects() {
@@ -636,7 +683,7 @@
       }
 
       grid.innerHTML = filtered.map(p => `
-        <article class="cyber-card project-card rounded-2xl p-6 flex flex-col justify-between" data-accent="${p.accent}">
+        <article class="cyber-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${p.badge}</span>
@@ -747,10 +794,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       renderProjects();
       renderSkillChips();
-      document.getElementById('fx-label').textContent = fxEnabled ? 'FX: ON' : 'FX: OFF';
-      document.getElementById('fx-toggle').setAttribute('aria-pressed', String(fxEnabled));
-      document.getElementById('matrix-canvas').style.opacity = fxEnabled ? '0.35' : '0';
-      if (fxEnabled) startMatrix();
+      startMatrix();
       if (window.lucide) window.lucide.createIcons();
 
       window.addEventListener('resize', () => {
@@ -768,14 +812,7 @@
       document.getElementById('fx-toggle').addEventListener('click', () => {
         fxEnabled = !fxEnabled;
         document.getElementById('fx-label').textContent = fxEnabled ? 'FX: ON' : 'FX: OFF';
-        document.getElementById('fx-toggle').setAttribute('aria-pressed', String(fxEnabled));
         document.getElementById('matrix-canvas').style.opacity = fxEnabled ? '0.35' : '0';
-        if (fxEnabled) {
-          startMatrix();
-        } else {
-          clearInterval(matrixInterval);
-          matrixInterval = null;
-        }
       });
 
       // Mobile Menu
@@ -841,10 +878,29 @@
       document.getElementById('close-kit-modal').addEventListener('click', () => kitModal.classList.add('hidden'));
       kitModal.addEventListener('click', (e) => { if (e.target === kitModal) kitModal.classList.add('hidden'); });
 
+      const aiPanel = document.getElementById('ai-panel');
+      document.getElementById('ai-toggle-btn').addEventListener('click', () => {
+        aiPanel.classList.toggle('hidden');
+        if (!aiPanel.classList.contains('hidden')) {
+          document.getElementById('ai-input').focus();
+        }
+      });
+      document.getElementById('ai-close-btn').addEventListener('click', () => aiPanel.classList.add('hidden'));
+      document.getElementById('ai-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-input');
+        sendAiMessage(inp.value);
+        inp.value = '';
+      });
+      document.querySelectorAll('.ai-q-chip').forEach(chip => {
+        chip.addEventListener('click', () => sendAiMessage(chip.dataset.aiQ));
+      });
+
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           projectModal.classList.add('hidden');
           kitModal.classList.add('hidden');
+          aiPanel.classList.add('hidden');
         }
       });
 
