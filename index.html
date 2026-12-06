@@ -17,8 +17,338 @@
     />
     <script type="module" crossorigin src="./index-CRmDvagD.js"></script>
     <link rel="stylesheet" crossorigin href="./index-Cdkgl1IO.css">
+    <style id="lokesh-greeting-style">
+      .hero-copy>.hero-title{display:none!important}
+      .hero-copy>.hero-subtitle{margin-top:16px!important}
+      .hg-wrap{display:flex;flex-direction:column;align-items:flex-start;margin:0;user-select:none;position:relative}
+      .hg-lead-btn{display:inline-flex;align-items:center;gap:10px;padding:2px 0 4px;margin:0 0 11px;background:transparent;border:0;color:inherit;cursor:pointer;text-align:left}
+      .hg-lead-btn:focus-visible{outline:1.5px solid rgba(243,177,94,.7);outline-offset:4px;border-radius:6px}
+      .hg-wave{display:inline-flex;align-items:center;gap:2.5px;height:16px;margin-top:4px;flex-shrink:0}
+      .hg-wave i{display:block;width:2.2px;height:6px;border-radius:99px;background:#f3b15e;box-shadow:0 0 8px rgba(243,177,94,.55);animation:hgWaveBar 1.35s ease-in-out infinite;transition:background .45s,box-shadow .45s}
+      .hg-wave i:nth-child(2){height:12px;animation-delay:.22s}
+      .hg-wave i:nth-child(3){height:8px;animation-delay:.44s}
+      .hg-wrap.is-lamp-off .hg-wave i{background:#3de0c5;box-shadow:0 0 9px rgba(61,224,197,.55)}
+      @keyframes hgWaveBar{0%,100%{transform:scaleY(.55);opacity:.72}50%{transform:scaleY(1.25);opacity:1}}
+      .hg-roller{display:inline-flex;align-items:baseline;overflow:hidden;padding:2px 2px 3px 0;min-height:1.25em}
+      .hg-phrase{display:inline-flex;align-items:baseline;gap:9px;animation:hgRollIn .52s cubic-bezier(.22,1,.36,1) both}
+      @keyframes hgRollIn{0%{opacity:0;transform:translateY(68%) skewY(2deg);filter:blur(4px)}100%{opacity:1;transform:translateY(0) skewY(0);filter:blur(0)}}
+      .hg-word{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.8rem,2.95vw,2.52rem);line-height:1.05;letter-spacing:.005em;color:#f6c989;text-shadow:0 0 26px rgba(243,177,94,.28);transition:color .45s,text-shadow .45s}
+      .hg-wrap.is-lamp-off .hg-word{color:#8af3e2;text-shadow:0 0 24px rgba(61,224,197,.25)}
+      .hg-lead-btn:hover .hg-word{color:#ffe2b3}
+      .hg-wrap.is-lamp-off .hg-lead-btn:hover .hg-word{color:#c2fff5}
+      .hg-connector{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.02rem,1.45vw,1.24rem);font-weight:500;letter-spacing:-.015em;color:rgba(235,232,224,.72)}
+      .hg-lang-tag{font-family:'JetBrains Mono',monospace;font-size:.56rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,177,94,.85);border:1px solid rgba(243,177,94,.24);background:rgba(243,177,94,.07);padding:2px 6.5px;border-radius:99px;transform:translateY(3px);transition:.25s ease}
+      .hg-lead-btn:hover .hg-lang-tag{border-color:rgba(243,177,94,.58);background:rgba(243,177,94,.16);transform:translateY(1.5px)}
+      .hg-wrap.is-lamp-off .hg-lang-tag{color:rgba(114,240,219,.9);border-color:rgba(61,224,197,.3);background:rgba(61,224,197,.08)}
+      .hg-name{margin:0;position:relative;display:inline-flex;align-items:baseline;font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(3.75rem,6.7vw,5.6rem);font-weight:800;line-height:.94;letter-spacing:-.048em;padding:6px 2px 4px 0}
+      .hg-name::before{content:'';position:absolute;inset:-115px -150px -105px -120px;border-radius:50%;pointer-events:none;background:radial-gradient(185px circle at calc(var(--spot-x,88%) * 0.55 + 22%) calc(var(--spot-y,42%) * 0.35 + 34%),rgba(243,177,94,.14) 0%,rgba(243,177,94,.045) 38%,transparent 68%);z-index:0}
+      .hg-wrap.is-lamp-off .hg-name::before{background:radial-gradient(185px circle at calc(var(--spot-x,88%) * 0.55 + 22%) calc(var(--spot-y,42%) * 0.35 + 34%),rgba(61,224,197,.12) 0%,rgba(61,224,197,.04) 38%,transparent 68%)}
+      .hg-letters{display:inline-flex;align-items:baseline;position:relative;z-index:1}
+      .hg-char{position:relative;display:inline-block;cursor:pointer;padding:0 .005em;transform:translateY(16px);opacity:0;transition:transform .34s cubic-bezier(.22,1.4,.36,1),opacity .48s ease;transition-delay:calc(var(--i) * 48ms);outline:none}
+      .hg-wrap.is-mounted .hg-char{transform:translateY(0);opacity:1}
+      .hg-wrap.is-mounted .hg-char:hover,.hg-wrap.is-mounted .hg-char.is-active,.hg-wrap.is-mounted .hg-char.is-neighbor{transition-delay:0ms}
+      .hg-wrap.is-mounted .hg-char.is-active{transform:translateY(-7px) rotate(var(--tilt,0deg)) scale(1.055);z-index:3}
+      .hg-wrap.is-mounted .hg-char.is-neighbor{transform:translateY(-2.5px) scale(1.015);z-index:2}
+      .hg-glyph{display:inline-block;background-image:linear-gradient(112deg,#f1f3f8 0%,#fff 42%,#fff4e0 76%,#f7cb8b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.42));transition:filter .32s,transform .32s}
+      .hg-wrap.is-lamp-off .hg-glyph{background-image:linear-gradient(112deg,#cbd5e8 0%,#eef4ff 48%,#d0fbf3 100%)}
+      .hg-char.is-active .hg-glyph{background-image:linear-gradient(165deg,#fff6e3 0%,#f8c67c 48%,#eb9b3c 100%);filter:drop-shadow(0 0 22px rgba(243,177,94,.58))}
+      .hg-wrap.is-lamp-off .hg-char.is-active .hg-glyph{background-image:linear-gradient(165deg,#ecfffc 0%,#68f2dc 50%,#25c4ab 100%);filter:drop-shadow(0 0 22px rgba(61,224,197,.58))}
+      .hg-spark{position:absolute;top:-6px;left:50%;width:5px;height:5px;border-radius:1.5px;background:#f6c37b;box-shadow:0 0 10px rgba(243,177,94,.9);transform:translate(-50%,6px) rotate(45deg) scale(0);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,1.5,.36,1),opacity .22s}
+      .hg-wrap.is-lamp-off .hg-spark{background:#49e6c7;box-shadow:0 0 10px rgba(61,224,197,.9)}
+      .hg-char.is-active .hg-spark{transform:translate(-50%,0) rotate(45deg) scale(1);opacity:1}
+      .hg-name.is-rippling .hg-glyph{animation:hgWaveGlyph .48s cubic-bezier(.22,1.4,.36,1) both;animation-delay:calc(var(--i) * 52ms)}
+      @keyframes hgWaveGlyph{0%,100%{transform:translateY(0) scale(1)}42%{transform:translateY(-13px) scale(1.08);filter:drop-shadow(0 0 24px rgba(243,177,94,.85))}}
+      .hg-dot{position:relative;display:inline-flex;align-items:center;justify-content:center;width:.23em;height:.23em;margin-left:.055em;padding:0;border:0;background:transparent;cursor:pointer;transform:translateY(-.02em);z-index:2}
+      .hg-dot-core{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff6e0 0%,#f5bb68 48%,#e08d2d 100%);box-shadow:0 0 12px rgba(243,177,94,.85),0 0 28px rgba(243,177,94,.42);transition:transform .28s cubic-bezier(.22,1.6,.36,1),background .45s,box-shadow .45s}
+      .hg-dot-ring{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(243,177,94,.45);animation:hgDotPulse 2.8s ease-out infinite;pointer-events:none}
+      .hg-wrap.is-lamp-off .hg-dot-core{background:radial-gradient(circle at 35% 32%,#eafffc 0%,#49e6c7 52%,#1cae92 100%);box-shadow:0 0 12px rgba(61,224,197,.85),0 0 28px rgba(61,224,197,.4)}
+      .hg-wrap.is-lamp-off .hg-dot-ring{border-color:rgba(61,224,197,.45)}
+      .hg-dot:hover .hg-dot-core{transform:scale(1.28)}
+      .hg-dot:active .hg-dot-core{transform:scale(.92)}
+      @keyframes hgDotPulse{0%{transform:scale(.75);opacity:.72}70%,100%{transform:scale(1.65);opacity:0}}
+      .hg-underline{width:clamp(210px,24vw,315px);height:11px;margin-top:2px;overflow:visible;pointer-events:none}
+      .hg-ink-path{stroke:url(#hgInkAmber);stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.05s cubic-bezier(.22,1,.36,1) .25s}
+      .hg-wrap.is-lamp-off .hg-ink-path{stroke:url(#hgInkMint)}
+      .hg-wrap.is-mounted .hg-ink-path{stroke-dashoffset:0}
+      .hg-whisper{min-height:22px;margin-top:6px;display:flex;align-items:center}
+      .hg-idle{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.03em;color:rgba(215,206,190,.46);transition:color .25s}
+      .hg-wrap:hover .hg-idle{color:rgba(243,177,94,.72)}
+      .hg-idle-star{color:rgba(243,177,94,.7)}
+      .hg-wrap.is-lamp-off .hg-idle-star{color:rgba(61,224,197,.75)}
+      .hg-meaning{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:.71rem;animation:hgFadeUp .22s ease both}
+      .hg-keycap{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 4px;border-radius:5px;background:rgba(243,177,94,.16);border:1px solid rgba(243,177,94,.45);box-shadow:0 2px 0 rgba(243,177,94,.22);color:#fbd191;font-family:inherit;font-size:.64rem;font-weight:700}
+      .hg-wrap.is-lamp-off .hg-keycap{background:rgba(61,224,197,.14);border-color:rgba(61,224,197,.48);box-shadow:0 2px 0 rgba(61,224,197,.22);color:#8bf7e6}
+      .hg-m-title{color:#f6efe4;font-weight:600}
+      .hg-m-sep{color:rgba(243,177,94,.6)}
+      .hg-m-detail{color:rgba(210,214,224,.76)}
+      .hg-note{font-family:'Caveat',cursive;font-size:1.18rem;font-weight:600;line-height:1;color:#f6c47d;animation:hgFadeUp .26s ease both}
+      .hg-wrap.is-lamp-off .hg-note{color:#6df0da}
+      @keyframes hgFadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+      @media (max-width:600px){
+        .hg-lead-btn{gap:7px}
+        .hg-word{font-size:clamp(1.42rem,6.4vw,1.9rem)}
+        .hg-connector{font-size:.94rem}
+        .hg-name{font-size:clamp(3.3rem,16vw,4.4rem)}
+        .hg-underline{width:min(240px,68vw)}
+        .hg-idle{color:rgba(235,225,208,.72)}
+        .hg-meaning{font-size:.65rem;flex-wrap:wrap;row-gap:2px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .hg-wave i,.hg-dot-ring,.hg-phrase,.hg-name.is-rippling .hg-glyph{animation:none!important}
+        .hg-char,.hg-ink-path{transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+
+    <script>
+      /* =====================================================================
+         EDIT YOUR GREETING RIGHT HERE ON GITHUB (Pencil icon -> Commit)
+         ===================================================================== */
+      const GREETING_CONFIG = {
+        displayName: 'Lokesh',       // Huge hero name
+        autoCycleMs: 3800,           // Rotation speed in ms (0 = click only)
+
+        // Rotating greeting lines ('__TIME__' auto-shows Good morning/afternoon/evening in IST)
+        greetings: [
+          { word: 'Namaskaram,',      connector: "I'm",  tag: 'TE'   },
+          { word: '__TIME__',         connector: "I'm",  tag: 'LIVE' },
+          { word: 'Namaste,',         connector: "I'm",  tag: 'HI'   },
+          { word: 'Hey there,',       connector: "I'm",  tag: 'EN'   },
+          { word: 'Pull up a chair,', connector: 'meet', tag: 'DESK' }
+        ],
+
+        // Shown automatically when the 3D desk lamp is turned OFF
+        lampOffGreeting: { word: 'Lights dim,', connector: "I'm", tag: 'NIGHT' },
+
+        // Hover / tap meaning for each letter of displayName
+        letterMeanings: [
+          { letter: 'L', title: 'Logic',       detail: 'clean backend architecture' },
+          { letter: 'O', title: 'Open-source', detail: 'learning & shipping in public' },
+          { letter: 'K', title: 'Knowledge',   detail: '9.80 CGPA curiosity' },
+          { letter: 'E', title: 'Engineering', detail: 'Python, FastAPI & React' },
+          { letter: 'S', title: 'Systems',     detail: 'schemas, APIs & Docker' },
+          { letter: 'H', title: 'Human AI',    detail: 'voice tools that actually listen' }
+        ],
+
+        // Handwritten notes flashed when clicking the glowing "." dot
+        rippleNotes: [
+          "glad you're here ✦",
+          "chai's still warm — look around ✦",
+          'try pulling the lamp cord top-right ↗',
+          'click the monitor to play Bug Runner ↗',
+          'built late at night in Raipur ✦'
+        ],
+
+        idleHint: 'hover a letter · tap the glowing dot'
+      };
+
+      /* ---- Interactive Greeting Engine (no need to edit below) ---- */
+      (function () {
+        const TILTS = ['-3.5deg', '2.5deg', '-2deg', '3deg', '-2.8deg', '2.2deg'];
+        let ctx = null, lastTap = 0;
+
+        function tap(isSwitch) {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const now = performance.now();
+            if (!isSwitch && now - lastTap < 75) return;
+            lastTap = now;
+            if (!ctx) ctx = new AC();
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = isSwitch ? 'triangle' : 'sine';
+            o.frequency.setValueAtTime(isSwitch ? 520 : 420 + Math.random() * 140, t);
+            o.frequency.exponentialRampToValueAtTime(isSwitch ? 880 : 140, t + (isSwitch ? 0.045 : 0.03));
+            g.gain.setValueAtTime(isSwitch ? 0.065 : 0.04, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + (isSwitch ? 0.055 : 0.035));
+            o.connect(g); g.connect(ctx.destination);
+            o.start(t); o.stop(t + 0.06);
+          } catch {}
+        }
+
+        function timePhrase() {
+          try {
+            const h = parseInt(new Date().toLocaleString('en-US', {
+              timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false
+            }), 10) % 24;
+            return h >= 5 && h < 12 ? 'Good morning,' : h >= 12 && h < 17 ? 'Good afternoon,' : h >= 17 && h < 22 ? 'Good evening,' : 'Late-night visit?';
+          } catch { return 'Hello,'; }
+        }
+
+        function el(tag, cls, text) {
+          const n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text !== undefined) n.textContent = text;
+          return n;
+        }
+
+        function mount(oldH1) {
+          if (document.getElementById('lokesh-hg')) return;
+          oldH1.setAttribute('aria-hidden', 'true');
+
+          const cfg = GREETING_CONFIG;
+          const letters = Array.from(cfg.displayName);
+          let gi = 0, ni = 0, hi = null, paused = false, lampOn = true, note = '', rt = null, nt = null;
+
+          const wrap = el('div', 'hg-wrap is-lamp-on');
+          wrap.id = 'lokesh-hg';
+
+          const leadBtn = el('button', 'hg-lead-btn');
+          leadBtn.type = 'button';
+          leadBtn.title = 'Click to cycle greeting';
+          const wave = el('span', 'hg-wave');
+          wave.setAttribute('aria-hidden', 'true');
+          wave.innerHTML = '<i></i><i></i><i></i>';
+          const roller = el('span', 'hg-roller');
+          roller.setAttribute('aria-live', 'polite');
+          const tagEl = el('span', 'hg-lang-tag');
+          tagEl.setAttribute('aria-hidden', 'true');
+          leadBtn.append(wave, roller, tagEl);
+
+          const h1 = el('h1', 'hg-name');
+          h1.style.setProperty('--spot-x', '88%');
+          h1.style.setProperty('--spot-y', '42%');
+          const box = el('span', 'hg-letters');
+          box.setAttribute('aria-hidden', 'true');
+
+          const chars = letters.map((ch, i) => {
+            const c = el('span', 'hg-char');
+            c.setAttribute('role', 'button');
+            c.tabIndex = 0;
+            c.style.setProperty('--i', i);
+            c.style.setProperty('--tilt', TILTS[i % TILTS.length]);
+            c.append(el('span', 'hg-spark'), el('span', 'hg-glyph', ch));
+            c.addEventListener('mouseenter', () => { hi = i; tap(false); syncChars(); drawWhisper(); });
+            c.addEventListener('focus', () => { hi = i; syncChars(); drawWhisper(); });
+            c.addEventListener('blur', () => { hi = null; syncChars(); drawWhisper(); });
+            c.addEventListener('click', () => { hi = i; syncChars(); ripple(); });
+            c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ripple(); } });
+            box.appendChild(c);
+            return c;
+          });
+
+          const dot = el('button', 'hg-dot');
+          dot.type = 'button';
+          dot.title = 'Tap to remix greeting';
+          dot.setAttribute('aria-label', 'Replay greeting wave and show note');
+          dot.innerHTML = '<span class="hg-dot-ring" aria-hidden="true"></span><span class="hg-dot-core" aria-hidden="true"></span>';
+          dot.addEventListener('click', () => { hi = null; syncChars(); ripple(); });
+          h1.append(box, dot);
+
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('class', 'hg-underline');
+          svg.setAttribute('viewBox', '0 0 320 14');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('preserveAspectRatio', 'none');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.innerHTML = '<defs><linearGradient id="hgInkAmber" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f3b15e" stop-opacity=".18"/><stop offset="48%" stop-color="#f6c37b" stop-opacity=".92"/><stop offset="88%" stop-color="#fde3b8" stop-opacity=".72"/><stop offset="100%" stop-color="#f3b15e" stop-opacity="0"/></linearGradient><linearGradient id="hgInkMint" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3de0c5" stop-opacity=".18"/><stop offset="48%" stop-color="#58f0d8" stop-opacity=".92"/><stop offset="88%" stop-color="#a8fff0" stop-opacity=".72"/><stop offset="100%" stop-color="#3de0c5" stop-opacity="0"/></linearGradient></defs><path class="hg-ink-path" d="M4 10.5C68 3.2 178 1.8 258 6.4C284 7.9 302 9.4 316 7.6" stroke-width="2.4" stroke-linecap="round"/>';
+
+          const whisper = el('div', 'hg-whisper');
+          whisper.setAttribute('aria-live', 'polite');
+
+          wrap.append(leadBtn, h1, svg, whisper);
+          oldH1.insertAdjacentElement('afterend', wrap);
+
+          function drawLead() {
+            const r = !lampOn && cfg.lampOffGreeting ? cfg.lampOffGreeting : cfg.greetings[gi % cfg.greetings.length];
+            const w = r.word === '__TIME__' ? timePhrase() : r.word;
+            roller.textContent = '';
+            const p = el('span', 'hg-phrase');
+            p.appendChild(el('span', 'hg-word', w));
+            if (r.connector) p.appendChild(el('span', 'hg-connector', r.connector));
+            roller.appendChild(p);
+            tagEl.textContent = r.tag || '';
+            h1.setAttribute('aria-label', w + ' ' + (r.connector || '') + ' ' + cfg.displayName + '.');
+          }
+
+          function syncChars() {
+            chars.forEach((c, i) => {
+              const d = hi === null ? 99 : Math.abs(i - hi);
+              c.classList.toggle('is-active', d === 0);
+              c.classList.toggle('is-neighbor', d === 1);
+            });
+          }
+
+          function drawWhisper() {
+            whisper.textContent = '';
+            const m = hi !== null ? cfg.letterMeanings[hi] : null;
+            if (m) {
+              const row = el('span', 'hg-meaning');
+              row.append(el('kbd', 'hg-keycap', m.letter), el('strong', 'hg-m-title', m.title), el('span', 'hg-m-sep', '·'), el('span', 'hg-m-detail', m.detail));
+              whisper.appendChild(row);
+            } else if (note) {
+              whisper.appendChild(el('span', 'hg-note', note));
+            } else {
+              const idle = el('span', 'hg-idle');
+              idle.append(el('span', 'hg-idle-star', '✦'), el('span', '', cfg.idleHint));
+              whisper.appendChild(idle);
+            }
+          }
+
+          function ripple() {
+            tap(true);
+            h1.classList.remove('is-rippling');
+            void h1.offsetWidth;
+            h1.classList.add('is-rippling');
+            gi = (gi + 1) % cfg.greetings.length;
+            drawLead();
+            if (cfg.rippleNotes.length) {
+              note = cfg.rippleNotes[ni % cfg.rippleNotes.length];
+              ni = (ni + 1) % cfg.rippleNotes.length;
+              drawWhisper();
+            }
+            clearTimeout(rt); clearTimeout(nt);
+            rt = setTimeout(() => h1.classList.remove('is-rippling'), letters.length * 60 + 520);
+            nt = setTimeout(() => { note = ''; drawWhisper(); }, 4200);
+          }
+
+          leadBtn.addEventListener('click', () => { tap(false); gi = (gi + 1) % cfg.greetings.length; drawLead(); });
+          h1.addEventListener('pointermove', (e) => {
+            const r = h1.getBoundingClientRect();
+            h1.style.setProperty('--spot-x', Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)).toFixed(1) + '%');
+            h1.style.setProperty('--spot-y', Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)).toFixed(1) + '%');
+          });
+          wrap.addEventListener('mouseenter', () => { paused = true; });
+          wrap.addEventListener('mouseleave', () => {
+            paused = false; hi = null;
+            h1.style.setProperty('--spot-x', '88%');
+            h1.style.setProperty('--spot-y', '42%');
+            syncChars(); drawWhisper();
+          });
+
+          function syncLamp() {
+            const v = document.querySelector('.hero-vignette');
+            const on = v ? !v.classList.contains('lamp-off') : true;
+            if (on !== lampOn) {
+              lampOn = on;
+              wrap.classList.toggle('is-lamp-on', lampOn);
+              wrap.classList.toggle('is-lamp-off', !lampOn);
+              drawLead();
+            }
+          }
+          const vig = document.querySelector('.hero-vignette');
+          if (vig) new MutationObserver(syncLamp).observe(vig, { attributes: true, attributeFilter: ['class'] });
+
+          drawLead(); drawWhisper(); syncLamp();
+          requestAnimationFrame(() => wrap.classList.add('is-mounted'));
+          if (cfg.autoCycleMs > 0 && cfg.greetings.length > 1) {
+            setInterval(() => { if (!paused && lampOn) { gi = (gi + 1) % cfg.greetings.length; drawLead(); } }, cfg.autoCycleMs);
+          }
+        }
+
+        function check() {
+          const oldH1 = document.querySelector('.hero-copy > .hero-title');
+          if (oldH1) { mount(oldH1); return true; }
+          return false;
+        }
+        if (!check()) {
+          const obs = new MutationObserver(() => { if (check()) obs.disconnect(); });
+          obs.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+        }
+      })();
+    </script>
   </body>
 </html>
